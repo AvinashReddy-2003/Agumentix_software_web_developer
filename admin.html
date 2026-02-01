@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Create Poll</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Admin - Create Poll</h1>
+
+    <input id="question" placeholder="Enter Question"><br><br>
+
+    <input id="opt1" placeholder="Option 1"><br>
+    <input id="opt2" placeholder="Option 2"><br>
+    <input id="opt3" placeholder="Option 3"><br><br>
+
+    <button onclick="createPoll()">Create Poll</button>
+
+    <script>
+
+        function createPoll() {
+
+            let question = document.getElementById("question").value;
+            let opt1 = document.getElementById("opt1").value;
+            let opt2 = document.getElementById("opt2").value;
+            let opt3 = document.getElementById("opt3").value;
+
+            fetch('/createPoll', {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    question: question,
+                    options: [
+                        { optionText: opt1 },
+                        { optionText: opt2 },
+                        { optionText: opt3 }
+                    ]
+                })
+            })
+                .then(res => res.text())
+                .then(data => {
+                    alert(data);
+                });
+        }
+
+    </script>
+
+</body>
+
+</html>
